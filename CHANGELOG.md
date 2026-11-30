@@ -3,6 +3,20 @@
 Sammanfattning av vad som är nytt i varje publicerad version. Fullständiga beskrivningar finns i
 `LÄS_MIG.txt` i respektive version. De fem senaste versionerna hålls tillgängliga under Releases.
 
+## 1.56.0 – 2026-11-30
+
+Ny funktion och rättningar efter första provet hos kund. Byt TaggKontrollPro.exe – ingen omanalys behövs. Läs in GVL-filer från 1.55.0 igen. Agenten (1.5.7) har samma funktion som förut och behöver inte bytas; filen är byggd om och har ny kontrollsumma. Data, licens och villkor är oförändrade. Det går att gå tillbaka till 1.55.0.
+
+- Nytt: Byten som passar fler taggar – ett fönster som visar vilka byten era manuella rättningar gjort och hur många fler taggnamn varje byte passar. Fönstret ändrar inget; varje byte granskas i Samma rättning innan något rättas (LÄS_MIG avsnitt 6.2.6).
+- Nytt: GVL-kontrollen prövar datauppgifterna – datatyp, enhet, larmklass, Min och Max, Höglarm och Låglarm, tal, Boolean och fördröjning. Tio nya slag (LÄS_MIG avsnitt 7.27).
+- Nytt: rapporttypen GVL-kontroll i rapportvyn (LÄS_MIG avsnitt 8.3.4).
+- Ändrat: efter en manuell rättning frågar programmet om samma rättning för fler taggar. Ingen avgränsning är förvald, och varje föreslaget namn har en kryssruta (LÄS_MIG avsnitt 6.2.5).
+- Ändrat: projekttyper i GVL-filer räknas som en upplysning per typ och fil, inte som en avvikelse per rad. Vyn visar hur många rader som kontrollerats och vilka blad och kolumner som inte lästes.
+- Ändrat: GVL-filer inlästa med 1.55.0 får talkolumnerna prövade först när filerna läses in igen. Skåpen visas med ◐ tills dess.
+- Ändrat: en Excelfil med celler eller rader i fel ordning avvisas med ett besked – spara om filen i Excel (LÄS_MIG avsnitt 5.4).
+- Ändrat: supportpaketet har tre nya rader med antal om Samma rättning, om ni väljer det. Inga namn (LÄS_MIG avsnitt 15.3).
+- Säkerhet: GVL-inläsning ur mapp och zip-fil prövar sökvägen igen när inläsningen startar. Alla motorer hos VirusTotal bedömer filerna som rena. Programfilerna finns också som egna nedladdningar bredvid zip-filen.
+
 ## 1.55.0 – 2026-11-25
 
 Ny funktion: GVL-kontroll. Byt TaggKontrollPro.exe – ingen omanalys behövs. Agenten (1.5.7) är oförändrad och behöver inte bytas. Data, licens och villkor är oförändrade. Det går att gå tillbaka till 1.54.0.
