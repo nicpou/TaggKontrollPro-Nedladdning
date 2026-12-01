@@ -3,6 +3,18 @@
 Sammanfattning av vad som är nytt i varje publicerad version. Fullständiga beskrivningar finns i
 `LÄS_MIG.txt` i respektive version. De fem senaste versionerna hålls tillgängliga under Releases.
 
+## 1.57.0 – 2026-12-01
+
+Rättningsversion med en säkerhetsrättning. Den berör alla som läser in Excelfiler: taggar, rättningslistor, GVL-filer, stationslistan, beteckningslistan och anläggningsregistret. Uppgradera. Byt TaggKontrollPro.exe; inga data tas bort och datamappen får inga nya tabeller eller kolumner.
+
+- Säkerhet: I 1.56.0 och äldre kunde en liten, tillverkad Excelfil som en användare själv läste in få programmet att ta slut på minnet och stängas. Bristen kunde inte användas för att läsa ut data eller köra kod. Nu kontrolleras Excelfiler noggrannare innan de läses in, och en fil som inte går att läsa säkert nekas med ett besked om vad du gör (LÄS_MIG avsnitt 5.4). Kan ni inte uppgradera direkt: läs bara in Excelfiler från källor som ni litar på.
+- Nytt: Välj stationer i rapporten GVL-kontroll, så begränsas rapporten till dem (LÄS_MIG avsnitt 8.3.4).
+- Rättat: Ett skåp där bara tomma datauppgifter inte kunde prövas visar ⓘ i stället för ◐ (LÄS_MIG avsnitt 7.27).
+- Rättat: Överlappet i Byten som passar fler taggar räknas exakt i dialogen för det byte du öppnar (LÄS_MIG avsnitt 6.2.6).
+- Inte provat: Den nya kontrollen med alla versioner av Excel och med andra kalkylprogram, till exempel LibreOffice. Nekas en riktig fil, spara om den i Excel och läs in den igen.
+- Inte provat: GVL-kontrollen mot verkliga GVL-filer. Börja med en eller två skåpfiler och jämför med det ni vet.
+- Känd begränsning: En tillverkad Excelfil kan fortfarande hålla inläsningen igång länge, i värsta fall uppskattningsvis upp till en timme. Programmet stängs inte. Åtgärdas i en senare version.
+
 ## 1.56.0 – 2026-11-30
 
 Ny funktion och rättningar efter första provet hos kund. Byt TaggKontrollPro.exe – ingen omanalys behövs. Läs in GVL-filer från 1.55.0 igen. Agenten (1.5.7) har samma funktion som förut och behöver inte bytas; filen är byggd om och har ny kontrollsumma. Data, licens och villkor är oförändrade. Det går att gå tillbaka till 1.55.0.
