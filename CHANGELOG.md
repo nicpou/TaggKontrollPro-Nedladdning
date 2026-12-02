@@ -3,6 +3,24 @@
 Sammanfattning av vad som är nytt i varje publicerad version. Fullständiga beskrivningar finns i
 `LÄS_MIG.txt` i respektive version. De fem senaste versionerna hålls tillgängliga under Releases.
 
+## 1.58.0 – 2026-12-02
+
+Rättningsversion. Uppgradera. Byt TaggKontrollPro.exe; inga data tas bort och datamappen får inga nya tabeller eller kolumner. Agenten (TaggKontrollAgent.exe) är oförändrad.
+
+- Säkerhet: En Excelfil med en enda cell som har ett oändligt eller ogiltigt talvärde kunde få inläsningen att aldrig bli klar. Sådana filer nekas nu med ett besked. Gäller 1.57.0 och äldre (LÄS_MIG avsnitt 5.4). Kan ni inte uppgradera direkt: läs bara in Excelfiler från källor ni litar på.
+- Rättat: Talformat som tar orimligt lång tid att visa nekas innan filen läses. Den kända begränsningen i 1.57.0 är åtgärdad (LÄS_MIG avsnitt 5.4).
+- Rättat: Förkontrollen av Excelfiler läser bladen som inläsningen gör. Ett blad med ogiltig XML nekas med ett besked (LÄS_MIG avsnitt 5.4).
+- Nytt: Manuellt rättade namn syns på raden (LÄS_MIG avsnitt 6.1).
+- Nytt: Programmet frågar innan en manuell rättning eller ett bekräftat namn ersätts (LÄS_MIG avsnitt 6.2).
+- Nytt: Ersatta rättningar kan ångras (LÄS_MIG avsnitt 6.2.3).
+- Ändrat: Fler rader syns i vyerna Taggar och GVL-kontroll i små fönster (LÄS_MIG avsnitt 6.1 och 7.27).
+- Ändrat: Raden Senaste jobb i supportpaketet innehåller bara fasta texter, utfall och antal (LÄS_MIG avsnitt 15.3).
+- Rättat: Förhandsvisningar och utkast väljs rätt när flera skapats samtidigt. Radredigerarens tipsrad bryter lång text inom rutan.
+- Följd: Excelinläsningen tar ungefär lika lång tid som förut för vanliga tagglistor. Rättningslistor tar ca 12 % längre tid.
+- Inte provat: Excelkontrollen med alla versioner av Excel och med LibreOffice. Nekas en riktig fil, spara om den i Excel och läs in den igen.
+- Känd begränsning: Arbetsböcker med ungefär en miljon celler i datum och tid kan nekas av tidsgränsen. Spara listan i en egen arbetsbok om det händer.
+- Inte provat: GVL-kontrollen mot verkliga GVL-filer. Börja med en eller två skåpfiler.
+
 ## 1.57.0 – 2026-12-01
 
 Rättningsversion med en säkerhetsrättning. Den berör alla som läser in Excelfiler: taggar, rättningslistor, GVL-filer, stationslistan, beteckningslistan och anläggningsregistret. Uppgradera. Byt TaggKontrollPro.exe; inga data tas bort och datamappen får inga nya tabeller eller kolumner.
