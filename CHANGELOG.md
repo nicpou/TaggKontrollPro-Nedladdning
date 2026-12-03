@@ -3,6 +3,25 @@
 Sammanfattning av vad som är nytt i varje publicerad version. Fullständiga beskrivningar finns i
 `LÄS_MIG.txt` i respektive version. De fem senaste versionerna hålls tillgängliga under Releases.
 
+## 1.59.0 – 2026-12-03
+
+Gränssnittsversion. Uppgradera. Byt TaggKontrollPro.exe; inga data tas bort. Datamappen får en ny tabell för besluten i vyn Obligatorisk/Valfri. Agenten (TaggKontrollAgent.exe) är oförändrad.
+
+- Säkerhet: Supportpaketets jobb.json innehåller bara jobbets slag, utfall, antal, tider och fel-id. Inga texter eller användarnamn, och filen är densamma i anonymiserat läge och i klartext (LÄS_MIG avsnitt 15.3).
+- Nytt: Rapporten Signaler per typ visar för varje typ hur många komponenter som har varje medlem bland de inlästa taggarna, som underlag för Obligatorisk eller Valfri. Knappen "Spara filen Signaler per typ" sparar en samlad fil (LÄS_MIG avsnitt 8.3.5).
+- Nytt: Vyn Obligatorisk/Valfri visar för varje variabel hur många objekt i iFIX som har värdet och programmets förslag. Du väljer med reglaget, med O/V eller med "Godta förslagen". Valen blir ändringar i Nästa version och kan ångras (LÄS_MIG avsnitt 7.12.1).
+- Nytt: Startvy utan taggar, valet "Visa knapparna på alla rader" i taggtabellen och förklaringar bakom ⓘ i filterpanelen (LÄS_MIG avsnitt 5.1 och 6.1).
+- Ändrat: Renare utseende, och namnen i gränssnittet: Importera blir Läs in, Analysera om blir Kör om analysen, Nod / datakälla blir Datakälla (nod), Datamodellversioner blir Versioner och GVL-kontroll blir GVL. Funktionerna är desamma (LÄS_MIG avsnitt 5.1).
+- Ändrat: Vyn Data har en rad per datakälla, med radens åtgärder i ⋮. Flera källor hanteras i en rad längst ned (LÄS_MIG avsnitt 5.6).
+- Ändrat: Gränserna för talformat i Excelfiler prövas bara på de blad som programmet läser. För stationslistan räknas alla blad (LÄS_MIG avsnitt 5.4).
+- Rättat: Nekade inläsningar visas som misslyckade i jobbstatus och i supportpaketet, inte som klara (LÄS_MIG avsnitt 15.3).
+- Rättat: Ångra hittar rätt körning också efter en flyttfil med mycket stora körningsnummer. Rättningshistoriken är snabb även med mycket många ersättningar.
+- Rättat: Taggtabellen, panelen, Namnkrock och exporterna tål tomma textfält efter en ändrad flyttfil, i stället för serverfel.
+- Rättat: Frågan i "Behåll det bekräftade" har full text med vem och när (LÄS_MIG avsnitt 6.2.2).
+- Rättat: Vyn Obligatorisk/Valfri och Export-vyn fungerar i fönster smalare än 1100 px.
+- Känd begränsning: Ångra i vyn Obligatorisk/Valfri gäller bara under samma programkörning, högst 8 timmar. Efter en omstart finns ingen Ångra (LÄS_MIG avsnitt 7.12.1).
+- Inte provat: Läsläge med utgången licens i den nya vyn, och riktig Edge på Windows för den nya vyn. Sparade filer har inte öppnats i LibreOffice eller Numbers (LÄS_MIG avsnitt 7.12.1 och 8.3.5).
+
 ## 1.58.0 – 2026-12-02
 
 Rättningsversion. Uppgradera. Byt TaggKontrollPro.exe; inga data tas bort och datamappen får inga nya tabeller eller kolumner. Agenten (TaggKontrollAgent.exe) är oförändrad.
