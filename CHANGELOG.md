@@ -3,6 +3,24 @@
 Sammanfattning av vad som är nytt i varje publicerad version. Fullständiga beskrivningar finns i
 `LÄS_MIG.txt` i respektive version. De fem senaste versionerna hålls tillgängliga under Releases.
 
+## 1.60.0 – 2026-12-04
+
+Uppgradera. Byt TaggKontrollPro.exe; inga data tas bort. Ingen ny tabell eller kolumn läggs till.
+
+- Nytt: Matrisen "Vilka saknar" i vyn Obligatorisk/Valfri visar vilka grupper av objekt i iFIX som har samma variabler med värde (LÄS_MIG avsnitt 7.12.1).
+- Nytt: Läget Äldre typer i matrisen visar en kolumn per typ i datamodellen (LÄS_MIG avsnitt 7.12.1).
+- Nytt: Flera variabler på en gång i vyn Obligatorisk/Valfri, med en massrad som kan ångras som en åtgärd (LÄS_MIG avsnitt 7.12.1).
+- Nytt: Foten under tabellen i vyn Obligatorisk/Valfri visar den valda variabeln (LÄS_MIG avsnitt 7.12.1).
+- Nytt: Rättningshistoriken: en körning kan fällas ut och dess taggnamn ångras ett och ett, och en ångrad rad kan göras om (LÄS_MIG avsnitt 6.2.3).
+- Nytt: Supportpaketets INNEHALL.txt har raden Rättningshistorik med antal körningar och ångrade rader, aldrig namn.
+- Ändrat: Rutan Om talen, Ersätter och Används av har fått förtydligade texter (LÄS_MIG avsnitt 7.12.1).
+- Rättat: Hade en medlem i datamodellen ett namn med &, < eller citattecken, eller med andra tecken som står kodade i NodeSet-filen, nekade 1.59.0 och äldre versioner alla ändringar i modellen. Inget sparades, och befintliga data påverkades inte. Nu kan ändringarna göras, utom i en typ där två medlemmar får samma namn när namnen läses avkodade – där säger programmet att ändringen inte kan göras.
+- Rättat: En ändrad kommentar i Obligatorisk/Valfri behåller valet, förslaget och jämförelsen mot underlaget (LÄS_MIG avsnitt 7.12.1).
+- Rättat: Typerna i Äldre typer och Ersätter visades i en ordning som kunde ändras mellan visningar.
+- Rättat: Skärmläsare fick en felaktig markering på raderna i vyn Obligatorisk/Valfri.
+- Känd begränsning: Ångra i vyn Obligatorisk/Valfri gäller bara under samma programkörning, högst 8 timmar. Ångringar i Rättningshistoriken som gjorts i 1.60.0 visas i 1.59.0 som slaget "angra" och kan inte göras om där (LÄS_MIG avsnitt 4.5).
+- Inte provat: Läsläge med utgången licens i vyn Obligatorisk/Valfri, kontrastläget i Äldre typer och riktig Edge på Windows för de nya vyerna.
+
 ## 1.59.0 – 2026-12-03
 
 Gränssnittsversion. Uppgradera. Byt TaggKontrollPro.exe; inga data tas bort. Datamappen får en ny tabell för besluten i vyn Obligatorisk/Valfri. Agenten (TaggKontrollAgent.exe) är oförändrad.
