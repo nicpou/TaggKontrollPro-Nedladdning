@@ -3,6 +3,24 @@
 Sammanfattning av vad som är nytt i varje publicerad version. Fullständiga beskrivningar finns i
 `LÄS_MIG.txt` i respektive version. De fem senaste versionerna hålls tillgängliga under Releases.
 
+## 1.62.0 – 2026-12-07
+
+Uppgradera. Byt TaggKontrollPro.exe; inga data tas bort. Datamappen får inga nya tabeller eller kolumner.
+
+- Nytt: Objekten i en grupp. I matrisen "Vilka saknar" i vyn Obligatorisk/Valfri visar ett klick på en grupps rubrik objekten i gruppen i en ruta på skärmen. Programmet sparar inte listan och har ingen export av den. Det som saknas gäller de inlästa iFIX-taggarna; talen är underlag, inte facit (LÄS_MIG avsnitt 7.12.1).
+- Nytt: Pekar du på en grupps rubrik i matrisen, eller går till den med tangentbordet, visar programmet vad gruppen saknar i iFIX (LÄS_MIG avsnitt 7.12.1).
+- Ändrat: Fel i databasen som programmet inte kan hantera visas som "Fel i databasen (fel-id …)" i stället för "Internt fel i databasen (fel-id …)" (LÄS_MIG avsnitt 15.2).
+- Ändrat: Full disk, en databas som inte kan skrivas, en databasfil som används av ett annat program och en skadad databasfil får egna besked som säger vad du kan göra. Det gäller också när programmet inte kan starta (LÄS_MIG avsnitt 15.2).
+- Ändrat: Rapporten Signaler per typ: listan över komponenter som saknar en medlem har samma text som rutan i matrisen och kommer inte med när du skriver ut rapporten (LÄS_MIG avsnitt 8.3.5).
+- Ändrat: Läses två flyttfiler in under samma sekund får säkerhetskopian från före den andra inläsningen ett tillägg _2 i namnet (LÄS_MIG avsnitt 11).
+- Ändrat: Databasdrivrutinen, biblioteket för iFIX-bildfilernas format och kryptobiblioteket är uppdaterade. Agenten (TaggKontrollAgent.exe 1.5.8) har bara fått uppdaterade bibliotek.
+- Säkerhet: En flyttfil där en av programmets tabeller har andra villkor eller kolumner än programmet skapar avvisas med ett felmeddelande med fel-id; ingenting ändras då. Flyttfiler som programmet har skapat ska inte beröras – avvisas en sådan fil, kontakta supporten med fel-id:t (LÄS_MIG avsnitt 11).
+- Säkerhet: Programmet varnar vid start när datamappens databas har tabeller i en annan form eller index som inte kommer från den här versionen; starten stoppas inte och databasen ändras inte (LÄS_MIG avsnitt 15).
+- Känd begränsning: En flyttfil från en nyare version av programmet, där den versionen har ändrat formen på någon av programmets tabeller, avvisas av 1.62.0. Uppdatera då TaggKontroll Pro på mottagardatorn (LÄS_MIG avsnitt 11).
+- Känd begränsning: Databasen och flyttfiler från 1.62.0 kan öppnas i 1.61.0, men där gäller inga lärda regler. När ni har uppdaterat till 1.62.0 igen gäller reglerna vid nästa analys (LÄS_MIG avsnitt 4.5).
+- Känd begränsning: Rutan med objekten i en grupp visar högst 200 objekt per grupp. Visas inte alla står det i rutan.
+- Inte provat: Beskedet vid full disk vid start med verkligt full disk, flytten från en äldre datamapp i fönstret mot ett program som redan körs (bara i den automatiska testsviten), och rutan med objekten i riktig Edge på Windows.
+
 ## 1.61.0 – 2026-12-05
 
 Uppgradera. Byt TaggKontrollPro.exe; inga data tas bort. Datamappen får två nya tabeller för lärda regler när programmet startas.
