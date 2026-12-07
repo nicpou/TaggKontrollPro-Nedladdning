@@ -3,6 +3,24 @@
 Sammanfattning av vad som är nytt i varje publicerad version. Fullständiga beskrivningar finns i
 `LÄS_MIG.txt` i respektive version. De fem senaste versionerna hålls tillgängliga under Releases.
 
+## 1.63.0 – 2026-12-07
+
+Uppgradera. Rättningsversion utan nya funktioner. Byt TaggKontrollPro.exe; inga data tas bort. Datamappen får inga nya tabeller eller kolumner. Agenten (TaggKontrollAgent.exe 1.5.8) är oförändrad.
+
+- Rättat: Kan databasen i datamappen eller en av systemets tillfälliga filer inte öppnas, säger beskedet vad det kan bero på: en mapp som saknas eller är skrivskyddad, kontots behörighet eller ett annat program som håller filen öppen. Förut visades beskedet om skrivskydd (LÄS_MIG avsnitt 15.2).
+- Rättat: Är databasen låst av en annan åtgärd i programmet säger beskedet det (LÄS_MIG avsnitt 15.2).
+- Rättat: Vyn Obligatorisk/Valfri visar osynliga tecken och formateringstecken i namn som kod, också i foten, i "Kommentar till …" och i det en skärmläsare läser upp. Knappen Stäng i rutan med objekten i en grupp fungerar också medan matrisen räknas om (LÄS_MIG avsnitt 7.12.1).
+- Ändrat: Full disk, en databasfil som används av ett annat program och en låst databas får sina egna besked också när felet gäller en annan databas än datamappens, till exempel databasen i en flyttfil. För skrivskydd, en skadad fil och en fil som inte kan öppnas i en annan databas står den allmänna texten "fel i databasen" med fel-id (LÄS_MIG avsnitt 15.2).
+- Ändrat: Har en nyare version av TaggKontroll Pro öppnat databasen slutar startnotisen om en ändrad databas med "uppdatera programmet igen". Står notisen kvar efter uppdateringen, kontakta supporten (LÄS_MIG avsnitt 15).
+- Ändrat: Misslyckas flytten av data från en version före 1.7.0 säger beskedet att databasen "kunde inte kopieras" (LÄS_MIG avsnitt 4.6).
+- Ändrat: Kunde programmet inte öppna sin loggfil står inte "Felet är loggat" i meddelandet vid ett internt fel i programmet. Fel-id:t står kvar.
+- Säkerhet: Kommandona -byt-instansnamnrymd och -modellforvaltare visar ett fel i databasen med samma besked och fel-id som fönstret. Databasens egen feltext skrivs i loggen under samma fel-id; står "Felet är loggat." i beskedet finns den där (LÄS_MIG avsnitt 15.2).
+- Säkerhet: Skapar du supportpaketet från kommandoraden (-supportpaket) och kan kopian av databasen inte öppnas, skapas paketet ändå. Kommer felet från databasen anges ett fel-id och en felkod, som också står i paketets INNEHALL.txt. Databasens egen feltext tas då inte med i paketet. Kommandot skriver inte i programmets logg, så fel-id:t finns bara i paketet (LÄS_MIG avsnitt 15.3).
+- Säkerhet: Har en databas eller flyttfil ändrats utanför programmet så att uppgiften om vilken version som har öppnat den är mycket lång, tar uppgiften inte längre mycket minne och tid när programmet startar. Programmet räknar den som saknad.
+- Känd begränsning: Databasen och flyttfiler från 1.63.0 kan öppnas i 1.62.0, men där gäller inga lärda regler. Taggar med Rättad – lärd får regelmotorns namn när analysen körs om i 1.62.0. När ni har uppdaterat till 1.63.0 igen gäller reglerna vid nästa analys (LÄS_MIG avsnitt 4.5).
+- Känd begränsning: På Windows gav en fil bredvid databasen som inte kunde öppnas i provet den allmänna texten "fel i databasen" med fel-id i stället för beskedet om en fil som inte kan öppnas. Starta då programmet igen, och skicka fel-id:t till supporten om felet kvarstår (LÄS_MIG avsnitt 15).
+- Inte provat: Rutan med objekten i en grupp och rapporten Signaler per typ för hand i Edge på Windows (provade i en skärmlös webbläsare), beskedet vid full disk vid start med full disk, flytten från en version före 1.7.0 med en riktig datamapp från en så gammal version, och beskedet när databasen inte kan öppnas med ett antivirusprogram som håller filen öppen.
+
 ## 1.62.0 – 2026-12-07
 
 Uppgradera. Byt TaggKontrollPro.exe; inga data tas bort. Datamappen får inga nya tabeller eller kolumner.
