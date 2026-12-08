@@ -3,6 +3,21 @@
 Sammanfattning av vad som är nytt i varje publicerad version. Fullständiga beskrivningar finns i
 `LÄS_MIG.txt` i respektive version. De fem senaste versionerna hålls tillgängliga under Releases.
 
+## 2.0.0 – 2026-12-08
+
+Nytt skal: vyerna är platser i rälsen (listen längst till vänster), Modells delvyer ligger i en sidopanel, och Mer samlar menyerna som förut låg i sidhuvudet. Inga data, licenskoder eller flyttfiler påverkas vid uppgraderingen; går ni tillbaka till 1.x gäller inte de lärda reglerna där (se releasetexten). Agenten (TaggKontrollAgent.exe 1.5.8) är oförändrad. 2.0.0 är en Uppdatering enligt villkoren (VILLKOR.md avsnitt 9) och ingår i varje giltig licens, utan ny licenskod och utan avgift.
+
+Uppgradera när ni vill arbeta i det nya skalet. Byt TaggKontrollPro.exe; inga data tas bort. Ni behöver inte läsa in något på nytt. Öppna fönster laddas om av sig själva. Agenten är oförändrad.
+
+- Nytt: sidhuvudet är borta. Taggar, GVL, Modell, Bilder, Data, Export och Rapport är platser i rälsen, och Licens, Mer och Villkor ligger längst ned. Modells delvyer (Modellförslag, Modellträd, Obligatorisk/Valfri, Versioner och Modellkoppling) finns i en sidopanel (LÄS_MIG avsnitt 1.1).
+- Nytt: Mer innehåller Läs in…, Kör om analysen, iFIX-agenter…, Inställningar…, temat, Tillbaka och Framåt (under Fönster), Licens…, flytt, supportpaket och Om. Tabellen "Var hittar jag det som flyttat" finns i LÄS_MIG avsnitt 1.1 och i releasetexten.
+- Ändrat: antalen står överst i varje vy i stället för i rälsen, utom för Modellförslag och Versioner, vars antal står i Modells sidopanel. Rälsen visar en prick när något behöver uppmärksamhet, och inkorgens antal vid Data.
+- Ändrat: läslägets text säger "i vyn Data", och hänvisningarna till huvudvyerna säger "vyn" i stället för "fliken". Modells sidopanel är hopfälld i fönster smalare än 1 440 px, och copyrighttexten står i rälsens fot.
+- Ändrat: vyn Export öppnas med förvalen ur Inställningar första gången i fönstret och när förvalen för export har ändrats. Dina ändrade val står kvar när du byter vy. Byts de ut mot nya förval visas en notis med Ångra. Hälsokontrollens Exportera öppnar vyn med förvalen och formatet Hälsokontroll. Pågår en export eller en förhandsvisning lämnas valen orörda och en notis säger "En export pågår – exportvalen har inte ändrats." (LÄS_MIG avsnitt 8.1)
+- Rättat: GVL-kontrollens rutor Exportera… och Källor… gick inte att stänga med Avbryt, krysset, Esc eller klick utanför (fanns sedan 1.55.0). Nu stängs de som andra rutor, också medan en export skrivs. Exporten fortsätter så länge fönstret är öppet, och en notis visar när den är klar eller om den misslyckas. Öppnas rutan igen under exporten är knappen grå och raden visar "Exporten skrivs …".
+- Provat: uppgradering, nedgradering och flyttfil åt båda hållen, och skalet i en skärmlös webbläsare och i Edge på Windows Server 2025.
+- Inte provat: frågan vid övertagande från en äldre version med Nej eller Avbryt i ett riktigt fönster; tidsbegränsad licens och flera samtidiga licenser i skarpt läge (prövas i de automatiska testerna); läsläget med en utgången licens i ett fönster; femton dialoger som bara öppnas i ett särskilt läge; nedgradering till 1.61.0.
+
 ## 1.64.0 – 2026-12-08
 
 Uppgradera om ni använder GVL-kontrollen eller ett anläggningsregister. Byt TaggKontrollPro.exe; inga data tas bort. Datamappen får nya kolumner men inga nya tabeller. Använder ni GVL-kontrollen: läs in GVL-filerna igen för att fetstil och röd text ska läsas – Kontrollera igen räcker inte. Agenten (TaggKontrollAgent.exe 1.5.8) är oförändrad.
