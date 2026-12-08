@@ -3,6 +3,22 @@
 Sammanfattning av vad som är nytt i varje publicerad version. Fullständiga beskrivningar finns i
 `LÄS_MIG.txt` i respektive version. De fem senaste versionerna hålls tillgängliga under Releases.
 
+## 1.64.0 – 2026-12-08
+
+Uppgradera om ni använder GVL-kontrollen eller ett anläggningsregister. Byt TaggKontrollPro.exe; inga data tas bort. Datamappen får nya kolumner men inga nya tabeller. Använder ni GVL-kontrollen: läs in GVL-filerna igen för att fetstil och röd text ska läsas – Kontrollera igen räcker inte. Agenten (TaggKontrollAgent.exe 1.5.8) är oförändrad.
+
+- Nytt: taggtabellen har kolumnen Anläggningstyp och filtret Anläggningstyp ur anläggningsregistret, och exporten till Excel och CSV får kolumnerna Anläggningstyp och Undertyp allra sist när ett anläggningsregister är inläst. Typen ur löpnumret räknas inte i filtret. Ändrar ni registret, kör om analysen; till dess träffar ett filter på Anläggningstyp, Fabrikat eller Modell inga taggar och kolumnerna är tomma (LÄS_MIG avsnitt 6.1 och 8.2).
+- Nytt: GVL-kontrollen har en nivå Markering (◆) och filtret Markering ▾ för komponenttyper utan datamodellens prefix, fetstil och röd text. Markeringar är inga avvikelser och ändrar inte bedömningen. En markering kan betyda ett tillägg som inte finns i datamodellen, men också något annat – granska raden (LÄS_MIG avsnitt 7.27).
+- Nytt: exporten av GVL-kontrollen har kolumnerna Komponenttyp, Utan modellens prefix, Fetstil, Röd text och Markerad i sist, och filterknappar över alla kolumner. Har kontrollen markeringar, säger exportdialogen "avvikelser och markeringar"; raden Avvikelser i Sammanfattning räknar bara avvikelserna (LÄS_MIG avsnitt 7.27).
+- Nytt: datum i GVL-filnamn godtas också som ååååmmdd och åååå-mm-dd; sex siffror läses som ååmmdd. Två varningar visar när en fil i GVL-mappen inte kunde tolkas och när en fil med lägre version har senare datum (LÄS_MIG avsnitt 7.27).
+- Nytt: supportpaketets gvlkontroll.csv bär antal för markeringarna, utan former, färger eller typsnitt (LÄS_MIG avsnitt 15.3).
+- Ändrat: för GVL-filer som lästes in med en äldre version är fetstil och röd text Okänt, inte Nej. Läs in filerna igen; Kontrollera igen räcker inte. Kunde formateringen i en cell inte läsas, är de Okänt i hela bladet utom där de kunde läsas; kunde den inte läsas för hela filen, i hela filen (LÄS_MIG avsnitt 7.27).
+- Rättat: i förhandsvisningen av GVL-filer fungerar bortval av skåp, detaljerna och val av version för hand.
+- Säkerhet: en GVL-fil vars delade strängtabell inte har den form som Excel sparar kunde förut läsas in med fel värden. Nu nekas den och visas i vyn GVL-kontroll som en fil med en form som programmet inte läser, med ett fel-id. En GVL-fil vars blad har en inre struktur som Excel inte sparar avvisas också (raden om celler eller rader i fel ordning), eftersom fetstil eller röd text där annars kunde stå som Nej (LÄS_MIG avsnitt 7.27).
+- Känd begränsning: markeringarna är inte provade mot verkliga GVL-filer. De är provade med syntetiska filer. Villkorsstyrd formatering, tabellformat och fyllnadsfärg räknas inte. Inläsningen kan ta något längre tid än i 1.63.0, också utan markerade rader, och längre när datarader har fetstil eller röd text; kontrollen tar längre tid när många rader är markerade.
+- Känd begränsning: blir en omanalys med ett ändrat anläggningsregister klar under en lång export, kan exportens anläggningstyper bygga på läget både före och efter omanalysen – exportera igen (LÄS_MIG avsnitt 8.2).
+- Inte provat: vyerna för hand i Edge på Windows (provade i en skärmlös webbläsare), GVL-filer sparade av andra program än Excel, rapporten Larm per station med filtret Anläggningstyp på verkliga larmdata, och ett filter på Anläggningstyp som sparas med en Forge-körning eller i exportloggen. De signerade programfilerna ingår inte i det fullständiga testet; testet är gjort med program byggda ur samma källkod.
+
 ## 1.63.0 – 2026-12-07
 
 Uppgradera. Rättningsversion utan nya funktioner. Byt TaggKontrollPro.exe; inga data tas bort. Datamappen får inga nya tabeller eller kolumner. Agenten (TaggKontrollAgent.exe 1.5.8) är oförändrad.
