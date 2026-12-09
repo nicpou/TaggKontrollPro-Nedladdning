@@ -3,6 +3,25 @@
 Sammanfattning av vad som är nytt i varje publicerad version. Fullständiga beskrivningar finns i
 `LÄS_MIG.txt` i respektive version. De fem senaste versionerna hålls tillgängliga under Releases.
 
+## 2.1.0 – 2026-12-09
+
+GVL-kontrollen läser bladet System, tolkar komponent i komponent och prövar tidkanalerna mot datamodellen. Varningen "Beteckningen hör inte till typen" jämförs nu också med datamodellen. Inga data, licenskoder eller flyttfiler påverkas vid uppgraderingen. Agenten (TaggKontrollAgent.exe 1.5.8) är oförändrad. 2.1.0 är en Uppdatering enligt villkoren (VILLKOR.md avsnitt 9) och ingår i varje giltig licens, utan ny licenskod och utan avgift.
+
+Uppgradera om ni använder GVL-kontrollen. Byt TaggKontrollPro.exe; inga data tas bort. Välj sedan Kontrollera igen i vyn GVL, eftersom kontrollens regler är ändrade (antalen kan ändras). Läs in GVL-filerna igen för att få uppgifterna ur bladet System – för dem räcker Kontrollera igen inte.
+
+- Nytt: GVL-kontrollen läser nu också bladet System i GVL-filerna: tiden överst i bladet, anläggningens namn, signatur, trafikslag och typ i blocket Anläggning, programversionerna i blocket Version (utan kontaktuppgifterna) och systemtabellen. Uppgifterna visas i panelen "Ur bladet System" och kan tas med i exporten. Programmet kontrollerar dem inte. Adressen, länkar, beskrivningen av senaste ändring och kontaktuppgifterna läses inte. Läsningen är inte provad mot verkliga GVL-filer. (LÄS_MIG avsnitt 7.27)
+- Nytt: under Inställningar kan Byggnad, Våning, Rum, Förvaltningsobjekt, Fabrikat och Modell, och blocket Anläggning, stängas av var för sig. Båda valen är på från början. Av betyder att uppgifterna inte sparas och att redan sparade uppgifter tas bort när du sparar. (LÄS_MIG avsnitt 7.27 och 8.9)
+- Nytt: exporten av GVL-kontrollen har valet "Ta med bladet System", förvalt: i Excel ett eget blad, i CSV en egen fil i zip-filen. (LÄS_MIG avsnitt 7.27)
+- Nytt: variabler med fyra led (system, komponent, delkomponent, signal) tolkas. Kolumnen Komponenttyp avser den innersta komponenten. (LÄS_MIG avsnitt 7.27)
+- Nytt: bladet Tidkanaler kontrolleras som de andra bladen. Ett block är en rad som namnger komponenten följd av en rad per kanal med index. Ett index i hakparentes prövas mot vektorns längd i datamodellen; index räknade från 1 till längden eller från 0 till längden minus 1 godtas, och ett index över längden ger en varning. Har samma signal i samma block både index 0 och ett index lika med längden, får de två raderna en upplysning. (LÄS_MIG avsnitt 7.27)
+- Nytt: en rad med tom Systemtyp vars variabel börjar med en gemen bokstav står under Kunde inte tolkas med orsaken "Raden har ingen systemtyp och variabeln hör inte till något system". (LÄS_MIG avsnitt 7.27)
+- Nytt: supportpaketets GVL-post kan nu också ta med formerna av instansnamnen ur bladet System (A, a och 9 i stället för versaler, gemener och siffror), aldrig namnen, och bara när du kryssar i rutan. (LÄS_MIG avsnitt 15.3)
+- Ändrat: kontrollens regler är ändrade; vyn ber om Kontrollera igen. En hakparentes i ett annat blad än Tidkanaler gör inte längre raden till en tidkanal. Upplysningen vid Hälsokontrollens Exportera säger "En export eller förhandsvisning pågår – exportvalen har inte ändrats. Välj Hälsokontroll när den är klar." Rälsen visar en skugga när den kan rullas i små fönster, och det smala GVL-trädet ger namnen mer plats. (LÄS_MIG avsnitt 7.27 och 8.1)
+- Rättat: varningen "Beteckningen hör inte till typen" jämförde bara med programmets inbyggda typlista, så rader med en typ som datamodellen använder kunde få varningen. Nu ges den bara när typen varken finns i typlistan eller används för en komponent av samma slag i datamodellen. (LÄS_MIG avsnitt 7.27)
+- Känt: öppnar 2.0.0 en datamapp som 2.1.0 har använt visas notisen om "1 index som inte kommer från den här versionen" – den är ofarlig. Flyttfiler går att läsa in åt båda hållen; 2.0.0 visar inte uppgifterna ur bladet System. (LÄS_MIG avsnitt 11)
+- Känt: tidkanaler som står ett led längre ned (under en komponent, ett delobjekt eller en vektor) prövas bara på kanalraderna; raden utan index står under Kunde inte tolkas. Har ett val för bladet System stängts av och satts på igen, står "avstängd under Inställningar" kvar tills GVL-filerna läses in igen. (LÄS_MIG avsnitt 7.27)
+- Inte provat: licens med kort löptid och taggtak (och därmed läsläget i fönstret), och Edge med filvalsdialog.
+
 ## 2.0.0 – 2026-12-08
 
 Nytt skal: vyerna är platser i rälsen (listen längst till vänster), Modells delvyer ligger i en sidopanel, och Mer samlar menyerna som förut låg i sidhuvudet. Inga data, licenskoder eller flyttfiler påverkas vid uppgraderingen; går ni tillbaka till 1.x gäller inte de lärda reglerna där (se releasetexten). Agenten (TaggKontrollAgent.exe 1.5.8) är oförändrad. 2.0.0 är en Uppdatering enligt villkoren (VILLKOR.md avsnitt 9) och ingår i varje giltig licens, utan ny licenskod och utan avgift.
