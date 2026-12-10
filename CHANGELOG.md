@@ -3,6 +3,25 @@
 Sammanfattning av vad som är nytt i varje publicerad version. Fullständiga beskrivningar finns i
 `LÄS_MIG.txt` i respektive version. De fem senaste versionerna hålls tillgängliga under Releases.
 
+## 2.3.0 – 2026-12-10
+
+Rättningsrelease. Modellkopplingens instanslista, GVL-kontrollen, exporten och Obligatorisk/Valfri är rättade eller ändrade. Analysen, namnförslagen och exporterna av taggar ändras inte, utom där det står nedan. Villkoren (VILLKOR.md 1.6) och licenserna är oförändrade.
+
+### Ändrat
+- Modellkopplingens instanslista: en tagg röstar med analysens typ bara när analysen har delat taggnamnet i samma signal och komponenter som instansen. En tagg med bedömningen Saknar motsvarighet i modellen räknas som rad utan typ. Instanser kan därför få en annan källtyp, sakna källtyp eller få typ ur komponentkoden, och bladet Instanser med osäker källtyp och antalet varningar i Tabell… kan ändras. En fastställd källtyp ändras inte, men instansen kan märkas Rösterna ändrade. Granska instanserna som är märkta Rösterna ändrade. (LÄS_MIG avsnitt 7.26)
+- GVL-kontrollen: orsaken för en fil som avvisas för bladets ordning eller form lyder "Filen har ett blad med celler eller rader i fel ordning eller form (eller samma cell två gånger) – spara om den i Excel och läs in den igen.", med fel-id. (LÄS_MIG avsnitt 7.27)
+- En adress med ett filter som inte kan läsas ger ett felbesked med fel-id i stället för alla taggar. Det kan märkas om ni har sparat sådana adresser i bokmärken eller skript. (LÄS_MIG avsnitt 8.1)
+- CSV-export: avbryts exporten efter att filen har börjat laddas ned, slutar filen med raden "Exporten avbröts – filen är ofullständig och ska inte användas." Använd inte en sådan fil. (LÄS_MIG avsnitt 8.1)
+- Obligatorisk/Valfri: informationsraden fälls ihop med "Mer ▾" och "Mindre ▴"; från 700 px fönsterbredd döljs inget meddelande med ⚠ helt. Beslut som fattades i det läge som inte visas står utan ⚠, också om deras underlag har ändrats; raden säger i vilket läge de fattades, och informationsraden säger hur många de är. Rutan Om talen förklarar typ ur komponentkoden. Supportpaketets rad om beslut med ändrat underlag anger läget och antalet beslut från det andra läget. (LÄS_MIG avsnitt 7.12.1)
+
+### Rättat
+- GVL-kontrollen visar Fetstil och Röd text som Okänt i stället för Ja eller Nej när formateringen i filen har en form som Excel inte sparar. Filer som redan är inlästa får det nya utfallet först när de läses in igen – Kontrollera igen räcker inte. (LÄS_MIG avsnitt 7.27)
+- Anläggningstyp och Undertyp i exporten läses ur samma läge som filens övriga kolumner, också när en omanalys blir klar medan exporten pågår. (LÄS_MIG avsnitt 8.2)
+
+### Känt
+- Avbryts en CSV-export inne i ett fält inom citattecken, kan slutraden hamna i samma cell som den avskurna texten när filen öppnas. Raden står ändå sist i filen. (LÄS_MIG avsnitt 8.1)
+- Avbryts nedladdningen av zip-filen från en Forge- eller gatewayexport, är exporten ändå skapad och står i exporthistoriken. Exportera inte igen – ladda ner zip-filen där, eller ångra exporten om Ladda ner är avstängd. (LÄS_MIG avsnitt 8.1 och 8.8)
+
 ## 2.2.0 – 2026-12-10
 
 Underlaget för vyn Obligatorisk/Valfri, rapporten Signaler per typ och Modellkopplingens instanslista räknas delvis på ett nytt sätt, och rapporten visar vilka objekt som inte räknas. Panelen för bladet System i GVL-kontrollen visar "avstängd under Inställningar" bara medan valet är av. Inga data, licenskoder eller flyttfiler påverkas vid uppgraderingen, och datamappen får inga nya tabeller eller kolumner. Agenten (TaggKontrollAgent.exe 1.5.8) är oförändrad. 2.2.0 är en Uppdatering enligt villkoren (VILLKOR.md avsnitt 9) och ingår i varje giltig licens, utan ny licenskod och utan avgift.
