@@ -3,6 +3,36 @@
 Sammanfattning av vad som är nytt i varje publicerad version. Fullständiga beskrivningar finns i
 `LÄS_MIG.txt` i respektive version. De fem senaste versionerna hålls tillgängliga under Releases.
 
+## 2.4.0 – 2026-12-10
+
+Funktionsrelease för GVL-kontrollen och menyn. Analysen, namnförslagen, exporterna av taggar och rapporten Signaler per typ ändras inte. Villkoren (VILLKOR.md 1.6) och licenserna är oförändrade. Agenten är 1.5.9 (bara menyvägen ändrad).
+
+### Nytt
+- GVL-vyn: filter per kolumn i tabellen (filterknapp i varje rubrik, värdelista med antal, sortering, brickor och Rensa). Programmets egna värden står sist inom parentes. Filtren sparas per användare. (LÄS_MIG 7.27)
+- GVL-vyn: kolumnbredd som går att ändra (dra i kanten, dubbelklick, Skift + pil, Återställ kolumnbredder under Kolumner…). Bredderna sparas per användare. (LÄS_MIG 7.27)
+- Menyn Mer har undermenyerna Data och System, som fälls ut på plats. (LÄS_MIG 1.1 och 5.6)
+- GVL-kontroll: en rad som saknar både systemtyp och komponenttyp står under Kunde inte tolkas med en egen orsak, med eller utan index. (LÄS_MIG 7.27)
+- GVL-kontroll: kanalrader i Tidkanaler med tomma typer kontrolleras med typerna från komponentraden ovanför eller från bladet Komponenter. Det är programmets antagande, och avvikelser som använder typerna märks med ⇡. (LÄS_MIG 7.27)
+- GVL-kontroll: bannern om filer som lästes in med en äldre version säger vad som är okänt, med knappen Läs in igen… (LÄS_MIG 7.27)
+- GVL-kontroll: filtret Markering väljer rader, och med filtret valt står tecknet ⚑ på de rader som visas för sin markering. (LÄS_MIG 7.27)
+- Supportpaketets gvlkontroll.csv har nya rader med bara antal. (LÄS_MIG 15.3)
+
+### Ändrat
+- GVL-kontroll: efter Kontrollera igen kan antalet under Kunde inte tolkas öka (rader utan både Systemtyp och Komponenttyp räknas inte längre som kontrollerade) och minska i Tidkanaler (hämtade typer). Avvikelser i Systemtyp och Komponenttyp står bara på raden där typen står. Ett skåp kan gå från ✓ till ◐ eller omvänt. (LÄS_MIG 7.27)
+- GVL-kontroll: metoder i datamodellen räknas inte som signaler. (LÄS_MIG 7.27)
+- Frågan Stoppa TaggKontroll Pro för alla har ny text och Avbryt förvald. Programmet stoppas inte medan en inläsning, analys eller ett annat jobb pågår. (LÄS_MIG 4.4)
+- Kör om analysen är grå i läsläget och medan ett jobb pågår. (LÄS_MIG 5.6)
+- Menyvägarna i programmets texter och i handboken är ändrade till Mer → Data → … och Mer → System → … Migreringsrapporten har den nya menyvägen på tre rader; rapportens text skiljer sig från 2.3.0 på de raderna.
+- Agenten 1.5.9: menyvägen i två besked och i LÄS_MIG_AGENT.txt.
+
+### Rättat
+- Rubrikraden i GVL-tabellen följer med när tabellen rullar i sidled i ett smalt fönster.
+
+### Känt
+- Hämtade typer i GVL-kontrollen är programmets antagande och är inte provade mot verkliga GVL-filer.
+- Kolumnen Avvikelse saknar värdelista. I kolumnen Rad kan "hela filen, N rader" kortas med … i en smal kolumn.
+- Index räknade från 0 godtas utan anmärkning.
+
 ## 2.3.0 – 2026-12-10
 
 Rättningsrelease. Modellkopplingens instanslista, GVL-kontrollen, exporten och Obligatorisk/Valfri är rättade eller ändrade. Analysen, namnförslagen och exporterna av taggar ändras inte, utom där det står nedan. Villkoren (VILLKOR.md 1.6) och licenserna är oförändrade.
