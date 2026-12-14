@@ -3,6 +3,29 @@
 Sammanfattning av vad som är nytt i varje publicerad version. Fullständiga beskrivningar finns i
 `LÄS_MIG.txt` i respektive version. De fem senaste versionerna hålls tillgängliga under Releases.
 
+## 2.5.0 – 2026-12-14
+
+Funktionsversion för GVL-kontrollen: rader i system med projektets egna systemtyper prövas mot komponentens typ, och kontrollen räknar med fält som en datatyp ärver från sin bastyp i datamodellen. Analysen, taggtabellen och exporterna av taggar ändras inte. Programmen är byggda med samma Go-version och samma bibliotek som 2.4.1. Villkoren (VILLKOR.md 1.6) och licenserna är oförändrade. Agenten är 1.5.10 med samma kod som i 2.4.1 (byggd och signerad på nytt) och behöver inte bytas.
+
+### Nytt
+- GVL-kontroll: rader i ett system vars systemtyp är projektets egen prövas mot radens komponenttyp också när komponenten har flera led, till exempel en underkomponent. De kan få avvikelser för variabeltyp, obligatoriska signaler, komponentens beteckning och datauppgifter – eller inga. Förut stod de under Kunde inte tolkas. Att komponenten finns i systemet kan inte kontrolleras. (LÄS_MIG 7.27)
+- GVL-kontroll: anger raden den yttre komponentens typ och finns signalen i en delkomponent till den, får raden ett Fel om att Komponenttyp ska avse den innersta komponenten. Att typen avser den yttre komponenten är programmets antagande, och det står i avvikelsen. (LÄS_MIG 7.27)
+- GVL-kontroll: rader som prövats mot komponentens typ räknas som kontrollerade, och datauppgifterna prövas också på dem. Skåpet får fortfarande ◐ och aldrig ✓ av de raderna. Vyn, exporten och rapporten anger hur många rader som prövats så långt komponentens typ medger. (LÄS_MIG 7.27, 8.3.4)
+- GVL-kontroll: är Komponenttyp tom på en sådan rad används komponenttypen från bladet Komponenter i samma fil. Det är programmets antagande och märks med ⇡, ett tillägg i avvikelsens text, kolumnen Typer hämtade från i exporten och en egen ⓘ-rad i vyn. (LÄS_MIG 7.27)
+- GVL-kontroll: samma tolkning av komponenter med flera led och samma hämtning av en tom Komponenttyp gäller rader i system vars systemtyp har datamodellens prefix men inte finns i datamodellen. Tolkningen av komponenter med flera led gäller också rader där Systemtyp är tom. (LÄS_MIG 7.27)
+- Supportpaketets gvlkontroll.csv har nya rader med bara antal. (LÄS_MIG 15.3)
+
+### Ändrat
+- GVL-kontroll, Tidkanaler: typer hämtas inte längre ur ett blad Komponenter som saknar en kolumn som kontrollen kräver. Kanalrader som förut prövades med typer därifrån står då under Kunde inte tolkas. Kanalrader vars hämtade typ inte finns i datamodellen eller är projektets egen får en ny orsak som pekar på typen i stället för på indexet; antalen ändras inte. (LÄS_MIG 7.27)
+- GVL-kontroll: är signalens datatyp i datamodellen en undertyp till en annan datatyp, räknar kontrollen nu också med de fält som datatypen ärver från bastypen, till exempel fälten V och Enhet. Förut kunde en rad med ett sådant fält få Fel (Fältet finns inte i datatypen) eller stå under Kunde inte tolkas. Datatyp och Enhet kan därför prövas på fler rader, så andra avvikelser kan visas där de inte visades förut. Det gäller alla system, också när systemtypen finns i datamodellen. (LÄS_MIG 7.27)
+- GVL-kontroll: efter Kontrollera igen kan antalen och ✓/◐ ändras. Resultat från 2.4.1 och 2.4.0 står kvar, med raden "Kontrollens regler har ändrats", tills du väljer Kontrollera igen. Filerna behöver inte läsas in igen. (LÄS_MIG 7.27, 11)
+
+### Känt
+- Regeln för komponenter med flera led, komponenttyper hämtade ur bladet Komponenter och tolkningen av en komponenttyp som den yttre komponentens typ är inte provade mot verkliga GVL-filer. Granska avvikelserna med ⇡ och avvikelserna som säger att programmet tolkat komponenttypen som den yttre komponentens typ innan något ändras i GVL-filen eller i PLC-programmet (villkoren avsnitt 10.1).
+- När systemtypen är projektets egen kan kontrollen inte se om komponenten finns i systemet. Ett skåp med sådana rader får ◐, aldrig ✓.
+- Kontrollera igen tar längre tid än förut för filer med många rader i system med projektets egna systemtyper.
+- I 2.4.1 visas rader med de nya orsakerna under Kunde inte tolkas med orsaken "filen kunde inte läsas", som inte stämmer för de raderna. (LÄS_MIG 11)
+
 ## 2.4.1 – 2026-12-14
 
 Säkerhetsuppdatering utan funktionsändringar. Byt TaggKontrollPro.exe och TaggKontrollAgent.exe (agenten är 1.5.10); inga data ändras och ingen omanalys behövs. Villkoren (VILLKOR.md 1.6) och licenserna är oförändrade.
