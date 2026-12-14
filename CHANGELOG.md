@@ -3,6 +3,29 @@
 Sammanfattning av vad som är nytt i varje publicerad version. Fullständiga beskrivningar finns i
 `LÄS_MIG.txt` i respektive version. De fem senaste versionerna hålls tillgängliga under Releases.
 
+## 2.6.0 – 2026-12-15
+
+Motiveringen till de föreslagna namnen visas bara med en giltig licens, egna rättningar kan alltid exporteras, och licens- och användarvillkoren har ny version, 1.7, som ska godkännas när programmet startas första gången efter uppdateringen. Dessutom två rättningar i GVL-kontrollen. Ändringen om motiveringen gäller också den som har eller har haft en licens: när en licens har gått ut eller spärrats, och i demoläget, visas förslaget och bedömningen men inte motiveringen, inte heller för taggar som analyserades medan licensen gällde. Inget tas bort, och med en giltig licens ändras ingenting. Datamappen får inga nya tabeller eller kolumner, och ingen omanalys behövs. Agenten 1.5.11 har samma kod som 1.5.10 i 2.5.0 (byggd och signerad på nytt, med de nya villkoren): startar ni den nya filen som tjänst måste villkoren godkännas med `-godkann-villkor` först.
+
+### Nytt
+- Egna rättningar kan exporteras i alla licenslägen (Manuella rättningar → Exportera egna rättningar), också i demoläget och när licensen har gått ut. Filen innehåller bara rättningar som användarna själva har gjort. Rättningar som är lika med programmets förslag, rättningar som behåller ett bekräftat förslag, rättningar som inte kunde jämföras och rättningar med för långa namn följer inte med; antalet anges i filen. (LÄS_MIG 6.2.3)
+- Villkor, version 1.7 (VILLKOR.md): ändringarna gäller vad programmet visar när ingen licens gäller (regelverket, avsnitt 2 och punkt 12.7) och export av egna rättningar i läsläget (punkterna 3.3, 5.3 och 15.6), med följdändringar i punkterna 12.2 och 14.1. Varje användare godkänner villkoren första gången programmet startas efter uppdateringen. (LÄS_MIG 4.5)
+- Varningen före en licens utgång nämner att motiveringen inte visas och de flesta exporter är spärrade efter utgången, och uppmanar att exportera det som behövs medan licensen gäller. (LÄS_MIG 10)
+
+### Ändrat
+- Utan giltig licens (demoläget, och när en licens har gått ut eller spärrats) visas inte motiveringen, Förklaringen av namnets delar, Belägg, regelkatalogen, reglernas id och namn eller vilka namnregler som är avstängda. I rapporter och supportpaket som skapas utan giltig licens står en upplysning i stället. Val i filtren Belägg och Avstängda namnregler, i filtret och i Sparade filter, används inte utan giltig licens; de sätts tillbaka med en giltig licens i de filter som inte har ändrats under tiden (LÄS_MIG 6.1). Förslaget och bedömningen visas som förut. Läser ni in en giltig licens visas allt igen utan ny analys. (LÄS_MIG 6.12 och 10)
+- Programmets förslag för ett namn som skrivs in fritt i namnkontrollen visas bara med en giltig licens. Kontrollen mot datamodellen visas som förut. (LÄS_MIG 6.2)
+- Samma rättning: utan giltig licens visas inte rutan Samma namnregel för ledet. (LÄS_MIG 6.2.5)
+- Lärda regler: utan giltig licens visas bytet utan programmets namnregel ("samma namnregel som i rättningarna" i stället för regelns namn), och rutan om regeln i detaljpanelen visas inte. Regeln avgränsas och tillämpas som förut. (LÄS_MIG 6.2.7)
+- Exporthistoriken visar inte filtren Belägg och Avstängda namnregler utan giltig licens. (LÄS_MIG 8.1)
+- Supportpaketet: läses en licens in, eller går en licens ut eller spärras, mellan förhandsvisningen och Skapa och spara skapas inget paket, och förhandsvisningen görs om i det nya läget. (LÄS_MIG 15.3)
+- GVL-kontroll: tiden för Kontrollera igen växer inte längre med antalet rader i bladet Komponenter som har samma systemtyp och komponenttyp. Fält som en datatyp ärver från sin bastyp har ett tak; över taket prövas inga fältled i datatypen, och raderna står under Kunde inte tolkas. Taket nås bara med ovanligt stora datamodeller. (LÄS_MIG 7.27)
+
+### Känt
+- Utan giltig licens delas listan Byten som passar fler taggar inte upp efter namnregel, så en rad kan gälla fler taggar.
+- Utan giltig licens sparas inte fönstrets val (bland annat filtret och Sparade filter) när de är mycket stora, och ingen notis visas; det som redan var sparat är oförändrat. (LÄS_MIG 6.1)
+- Regeln för komponenter med flera led, komponenttyper hämtade ur bladet Komponenter och tolkningen av en komponenttyp som den yttre komponentens typ är inte provade mot verkliga GVL-filer. Granska avvikelserna med ⇡ innan något ändras i GVL-filen eller i PLC-programmet (villkoren avsnitt 10.1).
+
 ## 2.5.0 – 2026-12-14
 
 Funktionsversion för GVL-kontrollen: rader i system med projektets egna systemtyper prövas mot komponentens typ, och kontrollen räknar med fält som en datatyp ärver från sin bastyp i datamodellen. Analysen, taggtabellen och exporterna av taggar ändras inte. Programmen är byggda med samma Go-version och samma bibliotek som 2.4.1. Villkoren (VILLKOR.md 1.6) och licenserna är oförändrade. Agenten är 1.5.10 med samma kod som i 2.4.1 (byggd och signerad på nytt) och behöver inte bytas.
