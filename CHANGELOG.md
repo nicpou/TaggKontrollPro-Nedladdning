@@ -3,6 +3,18 @@
 Sammanfattning av vad som är nytt i varje publicerad version. Fullständiga beskrivningar finns i
 `LÄS_MIG.txt` i respektive version. De fem senaste versionerna hålls tillgängliga under Releases.
 
+## 2.4.1 – 2026-12-14
+
+Säkerhetsuppdatering utan funktionsändringar. Analysen, namnförslagen, exporterna, rapporterna och GVL-kontrollen är oförändrade. Villkoren (VILLKOR.md 1.6) och licenserna är oförändrade. Agenten är 1.5.10 (ombyggd, ingen kodändring). Agenten 1.5.9 fungerar mot 2.4.1.
+
+### Säkerhet
+- Programmen är byggda med Go 1.27.5, som rättar sex sårbarheter i Go:s standardbibliotek (GO-2026-7037, -7038, -7039, -7049, -7051 och -7052), och biblioteket golang.org/x/net är uppdaterat till v0.64.0. Sårbarheterna offentliggjordes efter att 2.4.0 publicerades 2026-12-10.
+- Enligt vår granskning kan ingen av sårbarheterna ge någon åtkomst till programmen eller till era data. Vi bedömer risken som låg och rekommenderar uppdatering i vanlig ordning. Bedömningen per sårbarhet står i releasetexten.
+- Rättningarna finns i 2.4.1 och agenten 1.5.10. Äldre versioner har dem inte.
+
+### Ändrat
+- Förteckningarna över ingående bibliotek (TREDJEPARTSLICENSER.txt, BEROENDEN.txt och de två SBOM-filerna) är uppdaterade. Handboken har ny versionsrad, versionspunkten "Från 2.4.0 till 2.4.1" och ändrat avsnitt 11.
+
 ## 2.4.0 – 2026-12-10
 
 Funktionsrelease för GVL-kontrollen och menyn. Analysen, namnförslagen, exporterna av taggar och rapporten Signaler per typ ändras inte. Villkoren (VILLKOR.md 1.6) och licenserna är oförändrade. Agenten är 1.5.9 (bara menyvägen ändrad).
