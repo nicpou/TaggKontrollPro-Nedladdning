@@ -3,6 +3,35 @@
 Sammanfattning av vad som är nytt i varje publicerad version. Fullständiga beskrivningar finns i
 `LÄS_MIG.txt` i respektive version. De fem senaste versionerna hålls tillgängliga under Releases.
 
+## 2.7.0 – 2026-12-15
+
+Funktionsversion för GVL-kontrollen: valet att ta med eller dölja projektets egna systemtyper, och en lista över systemtyperna i GVL-filerna. Analysen, taggtabellen och exporterna av taggar ändras inte. Dessutom ändras beteckningslistan i läsläget, två notiser om fönstrets val utan giltig licens läggs till, och GVL-kontrollen blir snabbare med många komponenttyper. Villkoren (version 1.7) och licenserna är oförändrade. Agenten 1.5.11 har samma kod som i 2.6.0 (byggd och signerad på nytt).
+
+### Nytt
+- GVL-kontrollen: under Vad kontrolleras… väljer du om rader i projektets egna systemtyper ska tas med eller döljas, för hela vyn eller per fil. Avvikelserna i dolda rader – också fel – redovisas inte, bara antalet; skåp med dolda rader får ◐, aldrig ✓, och antalet dolda fel står i vyn, exporten och rapporten. Valet gäller alla som använder datamappen. (LÄS_MIG 7.27, 8.3.4)
+- GVL-kontrollen: nya listan Systemtyper (vyns ⋮-meny → Systemtyper…) visar vilka systemtyper som står i de kontrollerade GVL-filerna och om namnet finns i datamodellen, för alla stationer, en station eller ett skåp. Listan går att söka i, sortera och exportera, och en typ med avvikelser filtrerar tabellen. Tabellen har en ny kolumn, Systemtyp. (LÄS_MIG 7.27)
+- Exporten och rapporten har nya rader och kolumner om dolda rader, och exportens filnamn får _dolda-rader_ före datumet när omfånget har dolda rader. Ett skåp där bara de dolda raderna har avvikelser får en egen fil i zip-filen. (LÄS_MIG 7.27, 8.3.4)
+- Supportpaketets gvlkontroll.csv har nya rader med bara antal, och bara när något avviker från förvalet. (LÄS_MIG 15.3)
+- Två notiser: en visas en gång när fönstret öppnas utan giltig licens och val i Belägg eller Avstängda namnregler finns sparade ("Valen i Belägg och Avstängda namnregler används inte utan en giltig licens …"), och en visas när fönstrets val inte kan sparas utan giltig licens ("Fönstrets val … har inte sparats …"). (LÄS_MIG 6.1)
+
+### Ändrat
+- I läsläget går det inte längre att läsa in en fil till beteckningslistan (förut lästes filen in men listan kunde inte aktiveras). Läs in fil…, Använd den inbyggda listan, Slå på med valda discipliner, Spara disciplinvalet, Aktivera och Stäng av är grå i läsläget; i demoläget fungerar allt som förut. (LÄS_MIG 6.13, 10)
+- Exporten av egna rättningar utelämnar ett namn som blir längre än 256 tecken i den form det skrivs i filen (styrtecken visas som kod, och ett namn som börjar med =, +, - eller @ får ett skyddstecken); inget namn kortas, och antalet står på raden Utelämnade. I 2.6.0 kunde ett sådant namn i stället kortas med … i filen. (LÄS_MIG 6.2.3)
+- GVL-kontrollen är snabbare med en datamodell som har många komponenttyper: i vårt prov med 4 000 komponenttyper och 20 000 signalrader tog den ca 0,1–0,2 s mot 12–18 s i 2.6.0, med samma resultat. Det nya arbetssättet har ett tak för minnet; när taket nås, till exempel i en datamodell som är byggd för att belasta kontrollen, kan kontrollen ta ungefär lika lång tid som i 2.6.0. (LÄS_MIG 7.27)
+- GVL-kontrollen: förklaringen av slaget Projekttyp har fått en mening om dolda rader, och brytaren Visa projekttyper som upplysning säger att den bara gäller upplysningen. Meningen "inga fel eller varningar" blir "inga fel eller varningar bland raderna som visas" när dolda rader har fel eller varningar.
+- Valet av projektets egna systemtyper kan ändras med giltig licens och i demoläget, men inte i läsläget.
+- Med förvalet Ta med raderna och utan eget val per fil är resultatet, exporten och rapporten som i 2.6.0, bortsett från texterna ovan.
+
+### Känt
+- Valet och listan Systemtyper är inte provade mot verkliga GVL-filer.
+- Har datamodellen inget gemensamt prefix räknas varje typ som inte finns i datamodellen som projektets egen – också en felstavad – och Dölj döljer då också deras fel. Granska typerna i listan innan raderna döljs.
+- Ett val för en enskild fil kör om kontrollen för alla filer, och filens val följs inte när filen flyttas i källan.
+- Är det som redan är sparat av fönstrets val så stort att det inte kan sparas utan giltig licens, sparas inga ändringar av valen förrän en giltig licens har lästs in, och notisen om att valen inte sparats visas då varje gång fönstret öppnas. (LÄS_MIG 6.1)
+- En äldre version (2.6.0 och 2.5.0) känner inte valet: en kontroll med dolda rader visas där med raden att kontrollens regler har ändrats och med ◐, aldrig ✓, och de dolda raderna står som inte kontrollerade. Flyttfiler går att läsa in åt båda hållen. (LÄS_MIG 11)
+- En äldre version som öppnar datamappen skriver en varningsrad i sin logg om att datamappen har öppnats av en nyare version, och den skriver om viss intern bokföring i databasen. Inga användardata ändras. (LÄS_MIG 11)
+- Ändras valet för projektets egna systemtyper medan en kontroll pågår, sparas valet men kontrollen startas inte om; vyn säger då att valet har ändrats sedan kontrollen, och du väljer Kontrollera igen. (LÄS_MIG 7.27)
+- I ett mycket smalt fönster (omkring 600 px brett) går menyn ⋮ i vyn GVL-kontroll inte att nå med musen, och på den bredden finns Vad kontrolleras…, Läs in GVL-filer…, Källor… och Systemtyper… bara i den menyn. Gör fönstret bredare. Menyns placering är densamma som i 2.6.0. (LÄS_MIG 7.27)
+
 ## 2.6.0 – 2026-12-15
 
 Motiveringen till de föreslagna namnen visas bara med en giltig licens, egna rättningar kan alltid exporteras, och licens- och användarvillkoren har ny version, 1.7, som ska godkännas när programmet startas första gången efter uppdateringen. Dessutom två rättningar i GVL-kontrollen. Ändringen om motiveringen gäller också den som har eller har haft en licens: när en licens har gått ut eller spärrats, och i demoläget, visas förslaget och bedömningen men inte motiveringen, inte heller för taggar som analyserades medan licensen gällde. Inget tas bort, och med en giltig licens ändras ingenting. Datamappen får inga nya tabeller eller kolumner, och ingen omanalys behövs. Agenten 1.5.11 har samma kod som 1.5.10 i 2.5.0 (byggd och signerad på nytt, med de nya villkoren): startar ni den nya filen som tjänst måste villkoren godkännas med `-godkann-villkor` först.
