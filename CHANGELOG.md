@@ -3,6 +3,35 @@
 Sammanfattning av vad som är nytt i varje publicerad version. Fullständiga beskrivningar finns i
 `LÄS_MIG.txt` i respektive version. De fem senaste versionerna hålls tillgängliga under Releases.
 
+## 2.14.0 – 2027-01-01
+
+Funktionsversion som följer på säkerhetsversionen 2.13.1. Filerna med de sparade anslutningarna till Kepware och Prosys Forge får en egen behörighet på Windows, `-installera-tjanst` visar ett fel om tjänsten stannar direkt efter starten, och namnregeln för hissar och rulltrappor utelämnar i regel efterledet _DI när det bara är blocktypen. Säkerhetsrättningen och nyheterna i 2.13.1 ingår också. Har ni 2.11.0 eller en äldre version rekommenderar vi att ni uppdaterar både TaggKontroll Pro och TaggKontrollAgent snarast. Det räcker då inte att byta filerna: läs LÄS_MIG 4.5 före bytet. 2.14.0 är en Uppdatering enligt villkoren avsnitt 9 och ingår i varje giltig licens, utan ny licenskod och utan avgift. Agentens nya version är 1.5.13.
+Villkoren (1.7) och licenserna är oförändrade.
+
+### Ändrat
+- Sparade anslutningar till Kepware och Prosys Forge: filerna får en egen behörighet i stället för datamappens. Anslutningen kan behöva anges på nytt. Kontrollera servern och valet Utgående trafik efter uppgraderingen. Ligger datamappen på en annan volym än Windows-kontots mappar för tillfälliga filer räcker det inte att byta exe-filen: kör också `-forbered-datamapp`, eller `-installera-tjanst` med tjänst, med samma flaggor som förut. (LÄS_MIG 3.3, 4.5, 8.6.2)
+- Har andra konton åtkomst till datamappen och går den egna behörigheten inte att sätta, sparas inte en ny eller ändrad anslutning. På en enhet utan stöd för behörigheter, till exempel FAT32, sparas den ändå, med en varning på kortet. (LÄS_MIG 8.6.2)
+- Utgående trafik går att stänga av också när valet inte kan sparas. Kortet i Inställningar varnar tills valet är sparat. (LÄS_MIG 8.6.2)
+- I en datamapp som inte redan var skyddad kan `-forbered-datamapp` och `-installera-tjanst` nu också ta bort sparade anslutningar. (LÄS_MIG 3.3)
+- Kommandona skapar mappen anslutning_tmp i datamappen. (LÄS_MIG 3.3)
+- Utskriften när datamappen förbereds säger att egna behörigheter på programmets filer och mappar är upphävda, att andra konton därför kan ha fått åtkomst och vilka konton som var nekade. Den ber er också kontrollera agentkanalens inställningar, sparade exporter och säkerhetskopior i en datamapp som inte var skyddad. (LÄS_MIG 3.3, LÄS_MIG_AGENT 9)
+- `-installera-tjanst` i båda programmen följer tjänsten en stund efter starten och visar ett fel om den stannar. Vänta tills kommandot är klart. (LÄS_MIG 3.4, LÄS_MIG_AGENT 4)
+- Kepware: Testa anslutningen räknar versionen som provad bara när Kepware svarar att produkten är Kepware Server och versionen 7.1.271. (LÄS_MIG 8.6.2)
+- Namnregeln för hissar och rulltrappor: efterledet _DI utelämnas när mönstret slutar på -DI och blocktypen är DI, med undantag som står i handboken. Programmet ber en gång om Kör om analysen. Ett bekräftat namn kan ändras, och bekräftelsen blir då Inaktuell. Har taggarna exporterats förut räknas de nya namnen som nya mål och de gamla som mål att ta bort. Kontrollera att ett gammalt mål inte används innan ni tar bort det. (LÄS_MIG 4.5, 6.3.4, 8.7)
+
+### Rättat
+- Går gruppen som är registrerad för datamappen inte att slå upp, till exempel när datorn inte når domänen, avbryts kommandot utan ändring. Förut kunde inloggningarna och agenternas parningar tas bort. Det kan fortfarande hända när ni anger en annan grupp. (LÄS_MIG 3.3)
+- Raden "Villkoren är inte godkända för tjänsten" visas inte längre när någon redan har godkänt den aktuella versionen med datamappen. (LÄS_MIG 3.3)
+
+### Känt
+- Stoppar kommandot sedan det har börjat ändra datamappen kan filerna och undermapparna i den ha kvar sin tidigare behörighet. Starta om datorn och kör kommandot igen. (LÄS_MIG 3.3)
+- Misslyckas inläsningen av en flyttfil går den tidigare anslutningen inte alltid att lägga tillbaka. (LÄS_MIG 11)
+- Avslutas programmet innan en avstängning av utgående trafik har kunnat sparas kan trafiken vara på efter nästa start. (LÄS_MIG 8.6.2)
+- Avslutas `-installera-tjanst` i förtid kan Windows återstart av tjänsten vid fel vara avstängd efteråt. Kör då kommandot igen. (LÄS_MIG 3.4)
+- Förberedelsen av datamappen är provad på Windows Server 2025 med påhittade data och med provbyggen, inte med de publicerade filerna. (LÄS_MIG 14)
+- Ett namn som har mist _DI kan få tillbaka det vid en senare analys. Kontrollera filtret Namnkrock före export. (LÄS_MIG 14)
+- Går ni tillbaka till 2.13.1: läs LÄS_MIG 11 och gör en säkerhetskopia först. Där gäller inga lärda regler när 2.14.0 har öppnat databasen, och mål som används i målsystemet kan räknas som mål att ta bort. (LÄS_MIG 11)
+
 ## 2.13.1 – 2027-01-01
 
 Säkerhetsversion: rättar ett fel i hur `-forbered-datamapp` och `-installera-tjanst` sätter ägare och behörighet på datamappen, i TaggKontroll Pro och i TaggKontrollAgent. Vi bedömer allvarligheten som hög för TaggKontroll Pro och medel för agenten, och rekommenderar att ni uppdaterar båda programmen snarast. Versionen innehåller också nyheterna, ändringarna och rättningarna sedan 2.11.0. Versionerna 2.12.0 och 2.13.0 har inte publicerats; det som var nytt i dem ingår här. 2.13.1 är en Uppdatering enligt villkoren avsnitt 9 och ingår i varje giltig licens, utan ny licenskod och utan avgift. Databasen, inställningarna, godkännandena av villkoren och de sparade anslutningarna är kvar. Exportloggen får nya kolumner med förval och en ny tabell. Ingen omanalys behövs, utom när namnregeln för hissar och rulltrappor är på: då ber programmet en gång om Kör om analysen. Agentens nya version är 1.5.12.
